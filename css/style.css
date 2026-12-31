@@ -1,0 +1,82 @@
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card-bg: #ffffff;
+  --accent: #1f4e79;
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  margin: 0;
+}
+* { box-sizing: border-box; }
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+section {
+  background: var(--card-bg);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+header {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav { display: flex; gap: 18px; }
+nav a { color: #ffffff; text-decoration: none; font-weight: bold; }
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 14px;
+  }
+  nav { flex-wrap: wrap; justify-content: center; }
+  section { padding: 16px; }
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 18px;
+}
+@media (max-width: 600px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
+.project-card, button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+button { cursor: pointer; background: var(--accent); color: #fff; }
+body.dark {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --card-bg: #1e293b;
+  --accent: #38bdf8;
+}
+
+/* Бул өзгөрмөлөр иштеши үчүн башка жерлерде колдонулушу керек */
+body {
+  background: var(--bg, #ffffff);
+  color: var(--text, #0f172a);
+  transition: background 0.25s ease, color 0.25s ease;
+}
